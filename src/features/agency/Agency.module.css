@@ -1,0 +1,1400 @@
+/*
+ * Agency management: the dashboard on /home and the /agency/… pages.
+ * Same tokens as the shared homepage: light panels on the forest page.
+ */
+
+.dashboard,
+.panel {
+  /* Chart series, validated for colour-vision deficiency on the light panel.
+     The lighter one is under 3:1, so every slice also has a text label. */
+  --series-1: #167a52;
+  --series-2: #5fae7e;
+  --live: var(--color-success);
+}
+
+.kicker {
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+/* ---------- Dashboard cards ---------- */
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-4);
+}
+
+@media (max-width: 559px) {
+  .cards {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/*
+ * The dashboard has no box of its own: the four cards are frosted glass
+ * straight on the forest-green page. 20% matte grey (80% transparent), a
+ * strong blur, a faint dark gradient for text contrast, white type. The
+ * tokens used inside are redefined for that dark surface.
+ * (Doubled class: wins over the light .work panel it is also styled as.)
+ */
+.dashboard.dashboard {
+  --color-text: #ffffff;
+  --color-text-muted: rgba(255, 255, 255, 0.78);
+  --color-border: rgba(255, 255, 255, 0.25);
+  --color-border-strong: rgba(255, 255, 255, 0.45);
+  --color-surface: #2f4a42;
+  --color-focus: #ffffff;
+  /* Chart in white and neutral grey; the labels beside it name each slice. */
+  --series-1: #ffffff;
+  --series-2: #a3a3a3;
+  --live: #a8ecc4;
+
+  padding: 0;
+  border: none;
+  background: none;
+  box-shadow: none;
+  color: var(--color-text);
+}
+
+/* Reusable frosted-glass card: plain transparent matte grey, no reflections. */
+.glassCard {
+  background: rgba(145, 145, 145, 0.2);
+  -webkit-backdrop-filter: blur(24px) saturate(115%);
+  backdrop-filter: blur(24px) saturate(115%);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 20px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.12);
+  color: #ffffff;
+  transition:
+    background 0.3s ease,
+    border-color 0.3s ease,
+    box-shadow 0.3s ease,
+    transform 0.3s ease;
+}
+
+.glassCard:hover,
+.glassCard:has(a:focus-visible) {
+  background: rgba(160, 160, 160, 0.28);
+  border-color: rgba(255, 255, 255, 0.45);
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.18);
+  transform: translateY(-4px);
+}
+
+.glassCard:has(a:focus-visible) {
+  outline: 2px solid #ffffff;
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .glassCard,
+  .glassCard:hover,
+  .glassCard:has(a:focus-visible) {
+    transition: none;
+    transform: none;
+  }
+}
+
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  min-height: 15rem;
+  padding: var(--space-5);
+}
+
+
+.cardHead {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-3);
+}
+
+.cardNumber {
+  font-size: var(--dash-label);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-text-muted);
+}
+
+.cardTitle {
+  flex: 1;
+  font-size: var(--text-md);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.cardArrow {
+  align-self: flex-start;
+  color: var(--color-text-muted);
+  opacity: 0;
+  transform: translate(-4px, 4px);
+  transition:
+    opacity var(--transition-fast),
+    transform var(--transition-fast);
+}
+
+.card:hover .cardArrow,
+.card:has(a:focus-visible) .cardArrow {
+  opacity: 1;
+  transform: none;
+  color: var(--color-text);
+}
+
+/* Touch screens have no hover: keep the arrow visible as the cue. */
+@media (hover: none) {
+  .cardArrow {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.cardBody {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+.bigCount {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--text-lg);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  font-variant-numeric: tabular-nums;
+}
+
+.cardEmpty {
+  font-size: var(--dash-label);
+  line-height: 1.5;
+  color: var(--color-text-muted);
+}
+
+.workingList {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--dash-body);
+}
+
+.workingList li {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.workingName {
+  flex: none;
+  font-weight: 500;
+}
+
+.workingWhat {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--color-text-muted);
+}
+
+.liveDot {
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--live);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--live) 18%, transparent);
+}
+
+.more {
+  font-size: var(--dash-label);
+  font-weight: 600;
+  color: var(--color-text-muted);
+}
+
+/* Summary card: donut beside the two counters, balance underneath. */
+.summaryBody {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.counters {
+  display: flex;
+  flex: 1 1 9rem;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin: 0;
+}
+
+.counters div {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.counters dt {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--dash-label);
+  color: var(--color-text-muted);
+}
+
+.counters dd {
+  margin: 0;
+  font-size: var(--text-lg);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.swatch {
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+  background: var(--series-1);
+}
+
+.swatch[data-series='2'] {
+  background: var(--series-2);
+}
+
+.balance {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin-top: auto;
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--color-border);
+}
+
+.balanceMissing {
+  font-size: var(--dash-body);
+  font-weight: 600;
+  color: var(--color-text-muted);
+}
+
+/* ---------- Donut ---------- */
+
+.donut {
+  flex: none;
+  width: 6rem;
+  height: 6rem;
+}
+
+.donutTrack {
+  fill: none;
+  stroke: var(--color-border);
+}
+
+.donutSlice {
+  fill: none;
+  stroke: var(--series-1);
+  stroke-linecap: butt;
+}
+
+.donutSlice[data-series='2'] {
+  stroke: var(--series-2);
+}
+
+.donutTotal {
+  font-size: 1.25rem;
+  font-weight: 700;
+  fill: var(--color-text);
+}
+
+/* ---------- Avatars ---------- */
+
+.avatar {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  overflow: hidden;
+  border: 2px solid var(--color-surface);
+  border-radius: 50%;
+  background: var(--color-accent-soft);
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--color-text);
+}
+
+.avatar[data-size='md'] {
+  width: 3rem;
+  height: 3rem;
+  font-size: 0.875rem;
+}
+
+.avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* On the grey glass cards the initials sit on frosted white. */
+.card .avatar {
+  background: rgba(255, 255, 255, 0.2);
+  color: var(--color-text);
+}
+
+.avatarStack {
+  display: flex;
+  align-items: center;
+}
+
+.avatarStack > .avatar + .avatar {
+  margin-left: -0.6rem;
+}
+
+.avatarStack > .more {
+  margin-left: var(--space-2);
+}
+
+/* ---------- Management pages ---------- */
+
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+  padding: clamp(1.25rem, 3.5vw, 3rem);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  color: var(--color-text);
+  box-shadow: var(--dash-shadow);
+}
+
+.panel :focus-visible {
+  outline-color: var(--color-focus);
+}
+
+.block {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  min-width: 0;
+}
+
+.blockHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.blockTitle {
+  font-size: var(--dash-section);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.note {
+  font-size: var(--dash-label);
+  line-height: 1.5;
+  color: var(--color-text-muted);
+}
+
+.twoCols {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+  gap: var(--space-6);
+}
+
+/* Filters: one row above the content. */
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--space-3);
+  padding: var(--space-3);
+  border-radius: var(--radius-md);
+  background: var(--color-surface-muted);
+}
+
+.control {
+  display: flex;
+  flex: 1 1 9rem;
+  flex-direction: column;
+  gap: 4px;
+  font-size: var(--dash-caption);
+  font-weight: 600;
+  color: var(--color-text-muted);
+}
+
+.control input,
+.control select,
+.control textarea,
+.inlineSelect {
+  width: 100%;
+  min-height: var(--dash-control);
+  padding: 0 var(--space-3);
+  border: 1px solid var(--color-border);
+  border-radius: var(--dash-radius-control);
+  background: var(--color-surface);
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 400;
+  color: var(--color-text);
+}
+
+.checkControl {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--dash-control);
+  font-size: var(--dash-label);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.checkControl input {
+  width: 1rem;
+  height: 1rem;
+  accent-color: var(--color-accent);
+}
+
+.control textarea {
+  min-height: 5rem;
+  padding: var(--space-2) var(--space-3);
+  resize: vertical;
+}
+
+.inlineSelect {
+  width: auto;
+  min-height: 2rem;
+  padding: 0 var(--space-2);
+  font-size: var(--dash-label);
+}
+
+.control input:hover,
+.control select:hover,
+.inlineSelect:hover {
+  border-color: var(--color-border-strong);
+}
+
+/* Tabs */
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+  padding: 4px;
+  border-radius: var(--radius-full);
+  background: var(--color-surface-muted);
+  align-self: flex-start;
+  max-width: 100%;
+}
+
+.tab {
+  min-height: 2.25rem;
+  padding: 0 var(--space-4);
+  border: none;
+  border-radius: var(--radius-full);
+  background: none;
+  font: inherit;
+  font-size: var(--dash-label);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+  cursor: pointer;
+}
+
+.tab:hover {
+  color: var(--color-text);
+}
+
+.tab[aria-selected='true'] {
+  background: var(--color-surface);
+  color: var(--color-text);
+  box-shadow: 0 1px 3px rgba(11, 47, 39, 0.12);
+}
+
+/* Stat tiles */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 11rem), 1fr));
+  gap: var(--space-3);
+}
+
+.stat {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding: var(--space-4);
+  border: 1px solid var(--color-border);
+  border-radius: var(--dash-radius);
+}
+
+.statValue {
+  font-size: var(--text-lg);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.statValue[data-missing] {
+  font-size: var(--dash-body);
+  color: var(--color-text-muted);
+}
+
+/* Tables scroll inside their box on narrow screens, never the page. */
+.tableWrap {
+  overflow-x: auto;
+  border: 1px solid var(--color-border);
+  border-radius: var(--dash-radius);
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--dash-label);
+}
+
+.table th,
+.table td {
+  padding: var(--space-3);
+  border-bottom: 1px solid var(--color-border);
+  text-align: left;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+
+.table th {
+  font-size: var(--dash-caption);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+  background: var(--color-surface-muted);
+}
+
+.table tr:last-child td {
+  border-bottom: none;
+}
+
+.table td.num,
+.table th.num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.person {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-weight: 500;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px var(--space-2);
+  border-radius: var(--radius-full);
+  background: var(--color-accent-soft);
+  font-size: var(--dash-caption);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.badge[data-tone='live'] {
+  background: var(--color-success-soft);
+  color: var(--color-success);
+}
+
+.badge[data-tone='warn'] {
+  background: var(--color-warning-soft);
+  color: var(--color-warning);
+}
+
+.badge[data-tone='off'] {
+  background: var(--color-surface-muted);
+  color: var(--color-text-muted);
+}
+
+.progress {
+  display: inline-block;
+  width: 5rem;
+  height: 6px;
+  overflow: hidden;
+  border-radius: var(--radius-full);
+  background: var(--color-border);
+  vertical-align: middle;
+}
+
+.progress span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--series-1);
+}
+
+/* Buttons */
+.button,
+.ghostButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: var(--dash-control);
+  padding: 0 var(--space-4);
+  border-radius: var(--radius-full);
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 600;
+  white-space: nowrap;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color var(--transition-fast),
+    border-color var(--transition-fast);
+}
+
+.button {
+  border: 1px solid var(--color-accent);
+  background: var(--color-accent);
+  color: var(--color-surface);
+}
+
+.button:hover:not(:disabled) {
+  background: var(--color-accent-hover);
+}
+
+.ghostButton {
+  border: 1px solid var(--color-border-strong);
+  background: var(--color-surface);
+  color: var(--color-text);
+}
+
+.ghostButton:hover:not(:disabled) {
+  background: var(--color-surface-hover);
+}
+
+.button:disabled,
+.ghostButton:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.small {
+  min-height: 2rem;
+  padding: 0 var(--space-3);
+  font-size: var(--dash-label);
+}
+
+.textButton {
+  padding: 0;
+  border: none;
+  background: none;
+  font: inherit;
+  font-size: var(--dash-label);
+  font-weight: 600;
+  color: var(--color-text-muted);
+  cursor: pointer;
+}
+
+.textButton:hover {
+  color: var(--color-text);
+  text-decoration: underline;
+}
+
+.textButton[data-tone='danger'] {
+  color: var(--color-danger);
+}
+
+.formError {
+  padding: var(--space-3);
+  border-radius: var(--dash-radius-control);
+  background: var(--color-danger-soft);
+  font-size: var(--dash-label);
+  color: var(--color-danger);
+}
+
+.fieldError {
+  font-weight: 500;
+  color: var(--color-danger);
+}
+
+/* Directory */
+.directory {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
+  gap: var(--space-3);
+}
+
+.talent {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  border: 1px solid var(--color-border);
+  border-radius: var(--dash-radius);
+}
+
+.talentHead {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+.talentName {
+  font-size: var(--dash-card);
+  font-weight: 600;
+}
+
+.talentMeta {
+  font-size: var(--dash-label);
+  color: var(--color-text-muted);
+}
+
+.badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-top: auto;
+}
+
+/* Offer and add forms */
+.form {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+  gap: var(--space-3);
+  padding: var(--space-4);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--dash-radius);
+  background: var(--color-surface-muted);
+}
+
+.form .wide {
+  grid-column: 1 / -1;
+}
+
+.formActions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--space-2);
+  grid-column: 1 / -1;
+}
+
+/* Bar chart (single series) */
+.bars {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--space-2);
+  height: 11rem;
+  padding: var(--space-3) 0 0;
+  border-bottom: 1px solid var(--color-border-strong);
+}
+
+.barCol {
+  position: relative;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  height: 100%;
+}
+
+.bar {
+  width: min(100%, 2.25rem);
+  min-height: 0;
+  border-radius: 4px 4px 0 0;
+  background: var(--series-1);
+}
+
+.barCol:hover .bar,
+.barCol:focus-visible .bar {
+  background: color-mix(in srgb, var(--series-1) 80%, black);
+}
+
+.barValue {
+  font-size: var(--dash-caption);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  margin-bottom: 2px;
+}
+
+.barLabels {
+  display: flex;
+  gap: var(--space-2);
+  margin-top: var(--space-1);
+}
+
+.barLabels span {
+  flex: 1;
+  text-align: center;
+  font-size: var(--dash-caption);
+  color: var(--color-text-muted);
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.list li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-3);
+  padding: var(--space-3) 0;
+  border-bottom: 1px solid var(--color-border);
+  font-size: var(--dash-label);
+}
+
+.list li:last-child {
+  border-bottom: none;
+}
+
+.grow {
+  flex: 1;
+  min-width: 0;
+}
+
+.done {
+  text-decoration: line-through;
+  color: var(--color-text-muted);
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* ---------- "Log in as" role preview (header) ---------- */
+
+.roleSwitch {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--color-on-bg-muted);
+  white-space: nowrap;
+}
+
+.roleSwitch select {
+  max-width: 15rem;
+  min-height: 2.25rem;
+  padding: 0 var(--space-6) 0 var(--space-3);
+  border: 1px solid color-mix(in srgb, var(--color-on-bg) 30%, transparent);
+  border-radius: 999px;
+  background-color: color-mix(in srgb, var(--color-on-bg) 8%, transparent);
+  font: inherit;
+  font-weight: 600;
+  color: var(--color-on-bg);
+  text-overflow: ellipsis;
+  cursor: pointer;
+}
+
+.roleSwitch select:hover:not(:disabled) {
+  border-color: color-mix(in srgb, var(--color-on-bg) 55%, transparent);
+}
+
+.roleSwitch select:focus-visible {
+  outline: 2px solid var(--color-on-bg);
+  outline-offset: 2px;
+}
+
+.roleSwitch option {
+  color: #1d2b26;
+  background: #ffffff;
+}
+
+/* Phones: the label stays for screen readers; the select carries the role name. */
+@media (max-width: 639px) {
+  .roleSwitch > span:first-child {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+
+  .roleSwitch select {
+    max-width: 9.5rem;
+  }
+}
+
+/* ---------- Role dashboards ---------- */
+
+/* Quick actions under the heading: small ivory pills on the forest page. */
+.quickActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: calc(var(--space-2) * -1) 0 var(--space-4);
+}
+
+.quickActions a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2rem;
+  padding: 0 var(--space-3);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-full);
+  font-size: var(--dash-label);
+  font-weight: 600;
+  color: var(--color-text);
+  text-decoration: none;
+  transition: background var(--transition-fast), border-color var(--transition-fast);
+}
+
+.quickActions a:hover {
+  border-color: var(--color-border-strong);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+/* Secondary row: the fifth card beside the To-Do list. */
+.secondaryRow {
+  margin-top: var(--space-4);
+}
+
+.inlineStats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-4);
+  font-size: var(--dash-body);
+  font-weight: 600;
+}
+
+.moneyLines {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-4);
+  font-size: var(--dash-body);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.footNote {
+  font-size: var(--dash-caption);
+  color: var(--color-text-muted);
+}
+
+.financeRow dd {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+  font-size: var(--dash-label);
+  font-weight: 500;
+}
+
+.financeRow dd strong {
+  font-size: var(--dash-body);
+}
+
+.openLine {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding-bottom: var(--space-3);
+  border-bottom: 1px solid var(--color-border);
+  font-size: var(--dash-body);
+}
+
+.openLine:last-child {
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+.warnText {
+  font-weight: 700;
+  color: #ffd7a1;
+}
+
+.progressList {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--dash-body);
+}
+
+.progressList li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 2px var(--space-3);
+  align-items: baseline;
+}
+
+.progressList .workingWhat {
+  grid-column: 1;
+}
+
+.progressList .cardProgress {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  align-self: center;
+}
+
+.cardProgress {
+  display: inline-block;
+  width: 4.5rem;
+  height: 6px;
+  overflow: hidden;
+  border-radius: var(--radius-full);
+  background: var(--color-border);
+}
+
+.cardProgress span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--series-1);
+}
+
+/* Two-series monthly bars (revenue / expenses). */
+.financeFigure {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin: 0;
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-4);
+  font-size: var(--dash-label);
+  color: var(--color-text-muted);
+}
+
+.legend > span {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.pairBars {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--space-3);
+  height: 7.5rem;
+  border-bottom: 1px solid var(--color-border-strong);
+}
+
+.pairCol {
+  display: flex;
+  flex: 1;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 2px;
+  height: 100%;
+  border-radius: 4px;
+}
+
+.pairCol:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+.pairBar {
+  width: min(45%, 0.9rem);
+  border-radius: 4px 4px 0 0;
+  background: var(--series-1);
+}
+
+.pairBar[data-series='2'] {
+  background: var(--series-2);
+}
+
+.pairCol:hover .pairBar {
+  opacity: 0.8;
+}
+
+/* Event calendar card: a compact month with event days marked. */
+.miniMonth {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 2px;
+  text-align: center;
+  font-size: var(--dash-caption);
+  font-variant-numeric: tabular-nums;
+}
+
+.miniHead {
+  font-weight: 600;
+  color: var(--color-text-muted);
+}
+
+.miniDay {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  max-height: 1.75rem;
+  border-radius: 50%;
+}
+
+.miniDay[data-event] {
+  background: #ffffff;
+  font-weight: 700;
+  color: #1d3b31;
+}
+
+.miniDay[data-today] {
+  outline: 1px solid var(--color-border-strong);
+}
+
+/* ---------- To-Do list card ---------- */
+
+.todoCard .cardHead {
+  align-items: center;
+}
+
+.todoAll {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: var(--dash-label);
+  font-weight: 600;
+  color: var(--color-text);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.todoAll:hover {
+  text-decoration: underline;
+}
+
+.todoAdd {
+  display: flex;
+  gap: var(--space-2);
+}
+
+.todoAdd input,
+.todoAdd select,
+.todoStatus {
+  min-width: 0;
+  min-height: 2.25rem;
+  padding: 0 var(--space-2);
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.08);
+  font: inherit;
+  font-size: var(--dash-label);
+  color: var(--color-text);
+  color-scheme: dark;
+}
+
+.todoAdd input:first-child {
+  flex: 1;
+}
+
+.todoAdd input::placeholder {
+  color: var(--color-text-muted);
+}
+
+.todoAdd input[type='date'] {
+  width: 8.5rem;
+}
+
+.todoAdd option,
+.todoStatus option {
+  color: #1d2b26;
+  background: #ffffff;
+}
+
+.todoAdd button {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border: none;
+  border-radius: 50%;
+  background: #ffffff;
+  color: #1d3b31;
+  cursor: pointer;
+}
+
+.todoAdd button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.todoError {
+  font-size: var(--dash-label);
+  font-weight: 600;
+  color: #ffd7a1;
+}
+
+.todoList {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.todoItem {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  padding: var(--space-2) 0;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.todoItem:last-child {
+  border-bottom: none;
+}
+
+.todoItem > input[type='checkbox'] {
+  flex: none;
+  width: 1.05rem;
+  height: 1.05rem;
+  margin-top: 2px;
+  accent-color: #ffffff;
+}
+
+.todoText {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  font-size: var(--dash-body);
+  font-weight: 500;
+}
+
+.todoMeta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px var(--space-2);
+  font-size: var(--dash-caption);
+  font-weight: 500;
+  color: var(--color-text-muted);
+}
+
+.todoStatus {
+  flex: none;
+  min-height: 1.9rem;
+}
+
+/* Priority: text label first, a tint only as a second cue. */
+.priority {
+  padding: 0 6px;
+  border-radius: var(--radius-full);
+  background: rgba(255, 255, 255, 0.12);
+  font-weight: 700;
+  color: var(--color-text);
+}
+
+.priority[data-priority='high'] {
+  background: rgba(255, 215, 161, 0.22);
+}
+
+.priority[data-priority='urgent'] {
+  background: #ffd7a1;
+  color: #3b2a12;
+}
+
+/* Light management pages reuse the priority pill on the light panel. */
+.panel .priority {
+  background: var(--color-surface-muted);
+}
+
+.panel .priority[data-priority='high'] {
+  background: var(--color-warning-soft);
+  color: var(--color-warning);
+}
+
+.panel .priority[data-priority='urgent'] {
+  background: var(--color-warning);
+  color: #ffffff;
+}
+
+.panel .warnText {
+  color: var(--color-warning);
+}
+
+@media (max-width: 559px) {
+  .todoAdd {
+    flex-wrap: wrap;
+  }
+
+  .todoAdd input:first-child {
+    flex-basis: 100%;
+  }
+}
+
+/* Several choices as checkboxes (staff, talent, shared with…). */
+.multi {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--space-4);
+  color: var(--color-text);
+}
+
+.multi .checkControl {
+  min-height: 2rem;
+  font-weight: 500;
+}
+
+/* A record list row with its actions on the right. */
+.recordHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-4);
+}
+
+.recordMeta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px var(--space-3);
+  font-size: var(--dash-label);
+  color: var(--color-text-muted);
+}
+
+.editPanel {
+  padding: var(--space-4);
+  border-radius: var(--radius-md);
+  background: var(--color-surface-muted);
+}
+
+/* A dashboard card's content shown on a light management page. */
+.lightCard {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  border: 1px solid var(--color-border);
+  border-radius: var(--dash-radius);
+}

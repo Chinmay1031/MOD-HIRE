@@ -1,0 +1,308 @@
+/*
+ * /register landing: heading, four photo cards, then a separate client band.
+ * Timing follows the start page: words rise first, then the cards stagger in.
+ */
+
+.page {
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-7);
+  padding: 12vh var(--space-4) var(--space-7);
+  background: var(--color-bg-top);
+  color: var(--color-on-bg);
+}
+
+/* ---------- Heading ---------- */
+
+.heading {
+  max-width: 20ch;
+  font-size: var(--text-hero);
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  line-height: 1.02;
+  text-align: center;
+  text-wrap: balance;
+}
+
+/* Each word rises out of its own mask, one after the other. */
+.wordMask {
+  display: inline-block;
+  overflow: hidden;
+  padding-block: 0.06em;
+  vertical-align: top;
+}
+
+.word {
+  display: inline-block;
+  transform: translateY(105%);
+  animation: word-rise 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation-delay: calc(0.15s + var(--i) * 0.09s);
+}
+
+@keyframes word-rise {
+  to {
+    transform: translateY(0);
+  }
+}
+
+/* ---------- Career cards ---------- */
+
+.careers {
+  width: 100%;
+  max-width: 88rem;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-5);
+}
+
+.career {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  border-radius: var(--radius-md);
+  color: var(--color-on-bg);
+  text-decoration: none;
+  isolation: isolate;
+  opacity: 0;
+  transform: translateY(var(--space-5));
+  animation: card-in 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation-delay: calc(0.6s + var(--i) * 0.09s);
+}
+
+@keyframes card-in {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.media {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Card images are cut-out figures on transparency: show the whole figure,
+   standing on the bottom edge, over the card's tint. */
+.media img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center bottom;
+  display: block;
+}
+
+/* The agency group is wide, so it would fill only the bottom half; enlarge it
+   from the bottom edge, trimming a little at the sides, and lift it clear of
+   the label so the photos and hands aren't covered. */
+.career[data-career='agency'] .media img {
+  transform: translateY(-15%) scale(1.2);
+  transform-origin: center bottom;
+}
+
+/* Placeholder tones until real photos are added. */
+.career[data-tone='0'] .media {
+  background: linear-gradient(160deg, color-mix(in srgb, var(--color-on-bg-accent) 45%, var(--color-bg-top)), color-mix(in srgb, var(--color-on-bg-accent) 12%, var(--color-bg-top)));
+}
+
+.career[data-tone='1'] .media {
+  background: linear-gradient(200deg, color-mix(in srgb, var(--color-on-bg) 24%, var(--color-bg-top)), color-mix(in srgb, var(--color-on-bg) 6%, var(--color-bg-top)));
+}
+
+.career[data-tone='2'] .media {
+  background: linear-gradient(170deg, color-mix(in srgb, var(--color-on-bg-muted) 42%, var(--color-bg-top)), color-mix(in srgb, var(--color-on-bg-accent) 10%, var(--color-bg-top)));
+}
+
+.career[data-tone='3'] .media {
+  background: linear-gradient(190deg, color-mix(in srgb, var(--color-on-bg-accent) 28%, var(--color-bg-top)), color-mix(in srgb, var(--color-on-bg) 10%, var(--color-bg-top)));
+}
+
+.placeholderTag {
+  position: absolute;
+  top: var(--space-3);
+  left: var(--space-3);
+  padding: 2px var(--space-2);
+  border: 1px dashed color-mix(in srgb, var(--color-on-bg) 45%, transparent);
+  border-radius: var(--radius-full);
+  font-size: var(--text-2xs);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-on-bg-muted);
+}
+
+/* Bottom gradient keeps the title readable on any photo; deepens on hover. */
+.shade {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(to top, color-mix(in srgb, var(--color-bg-top) 85%, transparent), transparent 55%);
+  transition: background-color 0.5s ease;
+}
+
+.careerLabel {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: var(--space-5) var(--space-6);
+  font-size: clamp(1rem, 1.6vw, 1.375rem);
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  white-space: nowrap;
+  transition: letter-spacing 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.arrow {
+  flex: none;
+  opacity: 0;
+  transform: translateX(-6px);
+  transition:
+    opacity 0.35s ease,
+    transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (hover: hover) {
+  .career:hover .media {
+    transform: scale(1.06);
+  }
+
+  .career:hover .shade {
+    background-color: color-mix(in srgb, var(--color-bg-top) 45%, transparent);
+  }
+
+  .career:hover .careerLabel {
+    letter-spacing: 0.16em;
+  }
+
+  .career:hover .arrow {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.career:focus-visible {
+  outline: 2px solid var(--color-on-bg-accent);
+  outline-offset: 3px;
+}
+
+/* ---------- Client band ---------- */
+
+.client {
+  width: 100%;
+  max-width: 88rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-5);
+  padding: var(--space-7) var(--space-7);
+  border: 1px solid color-mix(in srgb, var(--color-on-bg) 22%, transparent);
+  border-radius: var(--radius-lg);
+  opacity: 0;
+  animation: card-in 0.8s ease 1.05s forwards;
+}
+
+.clientTitle {
+  font-size: clamp(1.25rem, 2.6vw, 1.875rem);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+.clientCta {
+  flex: none;
+  padding: var(--space-5) var(--space-7);
+  border: 1px solid var(--color-on-bg);
+  border-radius: var(--radius-full);
+  color: var(--color-on-bg);
+  font-size: var(--text-md);
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-decoration: none;
+  transition:
+    background-color var(--transition-fast),
+    color var(--transition-fast);
+}
+
+.clientCta:hover {
+  background: var(--color-on-bg);
+  color: var(--color-bg-top);
+}
+
+.clientCta:focus-visible {
+  outline-color: var(--color-on-bg-accent);
+}
+
+/* ---------- Footer ---------- */
+
+.footer {
+  font-size: var(--text-sm);
+  letter-spacing: 0.12em;
+  color: var(--color-on-bg-muted);
+  opacity: 0;
+  animation: card-in 0.8s ease 1.2s forwards;
+}
+
+.link {
+  color: var(--color-on-bg);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.link:hover {
+  text-decoration: underline;
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 900px) {
+  .careers {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .page {
+    padding-top: 9vh;
+    gap: var(--space-6);
+  }
+
+  .careers {
+    gap: var(--space-3);
+  }
+
+  .careerLabel {
+    padding: var(--space-4) var(--space-3);
+    letter-spacing: 0.08em;
+  }
+
+  .client {
+    flex-direction: column;
+    align-items: stretch;
+    text-align: center;
+    padding: var(--space-5);
+  }
+}
+
+/* ---------- Reduced motion: everything in place, no entrances ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .word,
+  .career,
+  .client,
+  .footer {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+
+  .media,
+  .shade,
+  .careerLabel,
+  .arrow {
+    transition: none;
+  }
+}

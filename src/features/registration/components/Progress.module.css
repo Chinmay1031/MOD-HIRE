@@ -1,0 +1,110 @@
+/* Sits on the forest background, above the form panel. */
+
+.progress {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  width: 100%;
+}
+
+.count {
+  font-size: var(--text-xs);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-on-bg-muted);
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.track {
+  height: 2px;
+  border-radius: var(--radius-full);
+  background: color-mix(in srgb, var(--color-on-bg) 18%, transparent);
+  overflow: hidden;
+}
+
+.track span {
+  display: block;
+  height: 100%;
+  background: var(--color-on-bg-accent);
+  transform-origin: left;
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.steps {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.step {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--text-xs);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-on-bg-muted);
+  transition: color 0.3s ease;
+}
+
+.marker {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 1.5rem;
+  height: 1.5rem;
+  border: 1px solid currentColor;
+  border-radius: var(--radius-full);
+  font-size: var(--text-2xs);
+  font-weight: 600;
+  transition:
+    background-color 0.3s ease,
+    border-color 0.3s ease,
+    color 0.3s ease;
+}
+
+.step[data-state='done'] .marker {
+  border-color: var(--color-on-bg-accent);
+  background: var(--color-on-bg-accent);
+  color: var(--color-bg-top);
+}
+
+.step[data-state='current'] {
+  color: var(--color-on-bg);
+}
+
+.step[data-state='current'] .marker {
+  border-color: var(--color-on-bg);
+  background: var(--color-on-bg);
+  color: var(--color-bg-top);
+}
+
+/* On narrow screens only the markers show; the count line names the step. */
+@media (max-width: 720px) {
+  .label {
+    display: none;
+  }
+
+  .step[data-state='current'] .label {
+    display: inline;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .track span,
+  .step,
+  .marker {
+    transition: none;
+  }
+}

@@ -1,0 +1,2032 @@
+/*
+ * Shared homepage (/home, /work, /events, /news). Same tokens and frame as
+ * the dashboard: dark page, ivory type, light panels. Editorial touches:
+ * large tight headlines, small uppercase kickers, big images.
+ */
+
+.page {
+  padding-bottom: var(--space-8);
+  /* The news strip runs edge to edge; never let it cause sideways scrolling. */
+  overflow-x: clip;
+}
+
+.main {
+  max-width: 72rem;
+  margin: var(--space-6) auto 0;
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.spin {
+  animation: c-spin 0.9s linear infinite;
+}
+
+@keyframes c-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes c-rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+/* Light surfaces want the dark focus ring. */
+.work :focus-visible,
+.article :focus-visible,
+.event :focus-visible,
+.jobForm :focus-visible {
+  outline-color: var(--color-focus);
+}
+
+/* ---------- Page structure ---------- */
+
+.home,
+.pageStack {
+  display: flex;
+  flex-direction: column;
+  animation: c-rise 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.home {
+  gap: var(--space-7);
+}
+
+.pageStack {
+  gap: var(--space-6);
+}
+
+/* Compact greeting: present, but the content leads. */
+.greeting {
+  display: flex;
+  flex-direction: column;
+}
+
+/* The title, with an agency's logo on the same line at the right edge. */
+.greetingRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  margin-top: var(--space-1);
+}
+
+/* Large and at the far right, lined up with the right edge of the cards below. */
+.greetingLogo {
+  flex: none;
+  width: clamp(5rem, 3.5rem + 5vw, 8rem);
+  height: clamp(5rem, 3.5rem + 5vw, 8rem);
+  border-radius: var(--radius-md);
+  object-fit: cover;
+  background: var(--color-on-bg);
+}
+
+.greetingTitle {
+  font-size: clamp(1.375rem, 1.15rem + 0.8vw, 1.75rem);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  color: var(--color-on-bg);
+}
+
+
+
+
+.eyebrow,
+.kicker {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.eyebrow {
+  color: var(--color-on-bg-accent);
+}
+
+/* ---------- Section headings ---------- */
+
+.sectionHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-4);
+  margin-bottom: var(--space-5);
+  color: var(--color-on-bg);
+}
+
+.sectionHead[data-tone='light'] {
+  color: var(--color-text);
+}
+
+.sectionHead[data-tone='light'] .eyebrow {
+  color: var(--color-success);
+}
+
+.sectionTitle {
+  margin-top: var(--space-1);
+  font-size: clamp(2rem, 1.5rem + 2.2vw, 3rem);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+}
+
+.sectionLead {
+  margin-top: var(--space-2);
+  font-size: var(--text-sm);
+  color: var(--color-on-bg-muted);
+}
+
+.sectionHead[data-tone='light'] .sectionLead {
+  color: var(--color-text-muted);
+}
+
+.viewAll {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: inherit;
+  text-decoration: none;
+}
+
+.viewAll:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.sectionFoot {
+  display: flex;
+  justify-content: center;
+  margin-top: var(--space-6);
+}
+
+/* ---------- Buttons ---------- */
+
+.postButton,
+.primaryCta,
+.secondaryCta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  border-radius: var(--radius-full);
+  font: inherit;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color var(--transition-fast), color var(--transition-fast), border-color var(--transition-fast);
+}
+
+.postButton {
+  min-height: 2.5rem;
+  padding: 0 var(--space-4);
+  border: none;
+  background: var(--color-on-bg);
+  color: var(--color-bg-top);
+  font-size: 0.875rem;
+}
+
+.postButton:hover {
+  background: color-mix(in srgb, var(--color-on-bg) 85%, var(--color-on-bg-accent));
+}
+
+.postButton[data-tone='light'] {
+  background: var(--color-accent);
+  color: var(--color-on-bg);
+}
+
+.postButton[data-tone='light']:hover {
+  background: var(--color-accent-hover);
+}
+
+.primaryCta,
+.secondaryCta {
+  min-height: 3rem;
+  padding: 0 var(--space-6);
+  font-size: 0.8125rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.primaryCta {
+  border: 1px solid var(--color-accent);
+  background: var(--color-accent);
+  color: var(--color-on-bg);
+}
+
+.primaryCta:hover:not(:disabled) {
+  background: var(--color-accent-hover);
+}
+
+.secondaryCta {
+  align-self: flex-start;
+  border: 1px solid var(--color-border-strong);
+  background: transparent;
+  color: var(--color-text);
+}
+
+.secondaryCta:hover:not(:disabled) {
+  border-color: var(--color-text);
+}
+
+.secondaryCta[data-tone='dark'] {
+  border-color: color-mix(in srgb, var(--color-on-bg) 35%, transparent);
+  color: var(--color-on-bg);
+}
+
+.secondaryCta[data-tone='dark']:hover:not(:disabled) {
+  border-color: var(--color-on-bg);
+}
+
+.primaryCta:disabled,
+.secondaryCta:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+.textLink,
+.retry,
+.dangerLink {
+  padding: 0;
+  border: none;
+  background: none;
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.retry {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.dangerLink {
+  color: var(--color-danger);
+}
+
+.backLink {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  gap: var(--space-2);
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--color-on-bg-muted);
+  text-decoration: none;
+}
+
+.backLink:hover {
+  color: var(--color-on-bg);
+}
+
+/* Makes a whole card clickable through its title link. */
+.cardLink {
+  color: inherit;
+  text-decoration: none;
+}
+
+.cardLink::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+.cardLink:focus-visible {
+  outline: none;
+}
+
+/* ---------- HIRE WORK ---------- */
+
+.work {
+  padding: clamp(1.25rem, 3.5vw, 3rem);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  color: var(--color-text);
+  box-shadow: var(--dash-shadow);
+  scroll-margin-top: var(--space-5);
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  margin-bottom: var(--space-5);
+  padding: var(--space-2);
+  border-radius: var(--radius-md);
+  background: var(--color-surface-muted);
+}
+
+.filtersIcon {
+  margin: 0 var(--space-1) 0 var(--space-2);
+  color: var(--color-text-muted);
+}
+
+.filter {
+  flex: 1 1 10rem;
+}
+
+.filter select,
+.filter input {
+  width: 100%;
+  min-height: 2.5rem;
+  padding: 0 var(--space-4);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-full);
+  background: var(--color-surface);
+  font: inherit;
+  font-size: 0.875rem;
+  color: var(--color-text);
+}
+
+.filter select:hover,
+.filter input:hover {
+  border-color: var(--color-border-strong);
+}
+
+.filterBudget {
+  flex: 0 1 9rem;
+}
+
+.clearFilters {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  min-height: 2.5rem;
+  padding: 0 var(--space-3);
+  border: none;
+  background: none;
+  font: inherit;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--color-text-muted);
+  cursor: pointer;
+}
+
+.clearFilters:hover {
+  color: var(--color-text);
+}
+
+.resultCount {
+  margin-bottom: var(--space-4);
+  font-size: var(--dash-label);
+  color: var(--color-text-muted);
+}
+
+.jobGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr));
+  gap: var(--space-4);
+}
+
+.job {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-5);
+  border: 1px solid var(--color-border);
+  border-radius: var(--dash-radius);
+  background: var(--color-surface);
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast), transform var(--transition-fast);
+}
+
+.job:hover {
+  border-color: var(--color-border-strong);
+  box-shadow: 0 10px 28px rgba(11, 47, 39, 0.1);
+  transform: translateY(-2px);
+}
+
+.job:has(.cardLink:focus-visible) {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+.job[data-badge='promoted'] {
+  background: linear-gradient(180deg, var(--color-surface-muted), var(--color-surface) 40%);
+}
+
+.jobTop {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.jobType {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+.badge {
+  padding: 3px var(--space-2);
+  border-radius: var(--radius-full);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.badge[data-kind='soon'] {
+  background: var(--color-warning-soft);
+  color: var(--color-warning);
+}
+
+.badge[data-kind='promoted'] {
+  background: var(--color-text);
+  color: var(--color-surface);
+}
+
+.jobTitle {
+  font-size: 1.125rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.3;
+}
+
+.jobBrand {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--color-text-muted);
+}
+
+.jobMeta {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: var(--space-2) 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.875rem;
+}
+
+.jobMeta li {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.jobMeta svg {
+  flex: none;
+  color: var(--color-text-muted);
+}
+
+.jobMeta li[data-urgent] {
+  font-weight: 600;
+  color: var(--color-warning);
+}
+
+.jobMeta li[data-urgent] svg {
+  color: currentColor;
+}
+
+.jobSummary,
+.eventSummary,
+.newsItemSummary {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  font-size: 0.875rem;
+  line-height: 1.55;
+  color: var(--color-text-muted);
+}
+
+.jobSummary {
+  -webkit-line-clamp: 3;
+  margin-top: var(--space-1);
+}
+
+.jobMore,
+.readMore {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: auto;
+  padding-top: var(--space-3);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.job:hover .jobMore svg,
+.event:hover .jobMore svg,
+.newsFeature:hover .readMore svg {
+  transform: translateX(3px);
+}
+
+.jobMore svg,
+.readMore svg {
+  transition: transform var(--transition-fast);
+}
+
+/* ---------- Editorial cards (news, events) ---------- */
+
+.kicker {
+  color: var(--kicker, var(--color-text-muted));
+}
+
+.cover {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--dash-radius);
+  background: linear-gradient(160deg, color-mix(in srgb, var(--color-on-bg-accent) 30%, var(--color-bg-top)), #082219);
+}
+
+.cover img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.newsFeature:hover .cover img,
+.newsItem:hover .cover img,
+.event:hover .cover img {
+  transform: scale(1.03);
+}
+
+.coverEmpty {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: color-mix(in srgb, var(--color-on-bg) 45%, transparent);
+}
+
+.newsLayout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+  gap: var(--space-7);
+  align-items: start;
+}
+
+.newsLayout[data-single] {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.newsFeature {
+  --kicker: var(--color-on-bg-muted);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  color: var(--color-on-bg);
+}
+
+.newsFeatureText {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.newsFeatureTitle {
+  max-width: 24ch;
+  font-size: clamp(1.5rem, 1.1rem + 1.6vw, 2.25rem);
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  line-height: 1.12;
+}
+
+.newsSummary {
+  max-width: 60ch;
+  font-size: var(--text-base);
+  line-height: 1.6;
+  color: var(--color-on-bg-muted);
+}
+
+.newsList {
+  display: flex;
+  flex-direction: column;
+}
+
+.newsItem {
+  --kicker: var(--color-on-bg-muted);
+  position: relative;
+  display: grid;
+  grid-template-columns: 6.5rem minmax(0, 1fr);
+  gap: var(--space-4);
+  padding: var(--space-4) 0;
+  border-bottom: 1px solid color-mix(in srgb, var(--color-on-bg) 14%, transparent);
+  color: var(--color-on-bg);
+}
+
+.newsItem:first-child {
+  padding-top: 0;
+}
+
+.newsItem .cover {
+  border-radius: var(--dash-radius-control);
+}
+
+.newsItem > div:last-child {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.newsItemTitle {
+  font-size: var(--text-md);
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.newsItemSummary {
+  -webkit-line-clamp: 2;
+  color: var(--color-on-bg-muted);
+}
+
+.newsGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr));
+  gap: 0 var(--space-6);
+  margin-top: var(--space-4);
+}
+
+.newsGrid .newsItem:first-child {
+  padding-top: var(--space-4);
+}
+
+/* ---------- Events ---------- */
+
+.eventGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr));
+  gap: var(--space-5);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.event {
+  --kicker: var(--color-text-muted);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+  border-radius: var(--dash-radius);
+  background: var(--color-surface);
+  color: var(--color-text);
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.event:hover {
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.28);
+  transform: translateY(-2px);
+}
+
+.event:has(.cardLink:focus-visible) {
+  outline: 2px solid var(--color-on-bg-accent);
+  outline-offset: 3px;
+}
+
+.eventImage {
+  position: relative;
+}
+
+.eventImage .cover {
+  border-radius: 0;
+}
+
+.eventDate {
+  position: absolute;
+  top: var(--space-3);
+  left: var(--space-3);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 3.25rem;
+  padding: var(--space-2) var(--space-2) 6px;
+  border-radius: 12px;
+  background: var(--color-surface);
+  color: var(--color-text);
+  line-height: 1;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
+}
+
+.eventDate strong {
+  font-size: 1.375rem;
+  font-weight: 700;
+}
+
+.eventDate span {
+  margin-top: 3px;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.eventBody {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-4) var(--space-5) var(--space-5);
+}
+
+.eventTitle {
+  font-size: 1.125rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.eventMeta {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.8125rem;
+  color: var(--color-text-muted);
+}
+
+.eventMeta li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.eventMeta svg {
+  flex: none;
+}
+
+.eventSummary {
+  -webkit-line-clamp: 2;
+}
+
+/* ---------- Detail pages ---------- */
+
+.article {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  width: 100%;
+  max-width: 48rem;
+  margin: 0 auto;
+  padding: clamp(1.5rem, 4vw, 3rem);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  color: var(--color-text);
+  box-shadow: var(--dash-shadow);
+}
+
+.pageStack > .backLink {
+  width: 100%;
+  max-width: 48rem;
+  margin: 0 auto;
+}
+
+.articleTitle {
+  font-size: clamp(1.875rem, 1.3rem + 2vw, 2.75rem);
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  line-height: 1.1;
+}
+
+.articleLead {
+  font-size: var(--text-md);
+  line-height: 1.6;
+  color: var(--color-text-muted);
+}
+
+.prose {
+  max-width: 65ch;
+  font-size: var(--text-base);
+  line-height: 1.75;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+  gap: var(--space-4) var(--space-5);
+  margin: var(--space-2) 0;
+  padding: var(--space-4) 0;
+  border-top: 1px solid var(--color-border);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.facts dt {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.75rem;
+  color: var(--color-text-muted);
+}
+
+.facts dd {
+  margin: 4px 0 0;
+  font-weight: 600;
+}
+
+.factNote {
+  display: block;
+  margin-top: 2px;
+  font-size: var(--dash-label);
+  font-weight: 400;
+  color: var(--color-text-muted);
+}
+
+.ownerBar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--color-border);
+}
+
+.ownerBar .secondaryCta,
+.ownerBar .primaryCta {
+  min-height: 2.5rem;
+  padding: 0 var(--space-4);
+  letter-spacing: 0.02em;
+  text-transform: none;
+  font-size: 0.875rem;
+}
+
+.notice {
+  padding: var(--space-4);
+  border-radius: var(--dash-radius-control);
+  background: var(--color-surface-muted);
+  font-size: 0.875rem;
+  line-height: 1.55;
+  color: var(--color-text-muted);
+}
+
+.formError {
+  flex-basis: 100%;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--color-danger);
+}
+
+.statusPill {
+  padding: 3px var(--space-3);
+  border-radius: var(--radius-full);
+  background: var(--color-surface-muted);
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--color-text-muted);
+  white-space: nowrap;
+}
+
+.statusPill[data-status='open'] {
+  background: var(--color-success-soft);
+  color: var(--color-success);
+}
+
+/* ---------- Job form & my jobs ---------- */
+
+.jobForm {
+  width: 100%;
+  max-width: 52rem;
+  margin: 0 auto;
+}
+
+.formWide {
+  grid-column: 1 / -1;
+}
+
+.formPair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-3);
+}
+
+.formActions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--space-3);
+}
+
+.myJobs {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.myJobs li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: var(--space-4);
+  padding: var(--space-4) 0;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.myJobs li:first-child {
+  padding-top: 0;
+}
+
+.myJobTitle {
+  font-weight: 600;
+  color: var(--color-text);
+  text-decoration: none;
+}
+
+.myJobTitle:hover {
+  text-decoration: underline;
+}
+
+.myJobMeta {
+  margin-top: 2px;
+  font-size: var(--dash-label);
+  color: var(--color-text-muted);
+}
+
+/* ---------- Loading, error, empty ---------- */
+
+.state {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3);
+  min-height: 10rem;
+  font-size: 0.875rem;
+  opacity: 0.8;
+}
+
+.empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-1);
+  padding: var(--space-7) var(--space-5);
+  border: 1px dashed currentColor;
+  border-radius: var(--dash-radius);
+  text-align: center;
+  border-color: color-mix(in srgb, currentColor 25%, transparent);
+}
+
+.emptyTitle {
+  font-size: var(--text-base);
+  font-weight: 600;
+}
+
+.emptyText {
+  max-width: 44ch;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  opacity: 0.75;
+}
+
+.pageStack > .empty,
+.pageStack > .state {
+  color: var(--color-on-bg);
+}
+
+/* ---------- Live fashion news strip ---------- */
+
+/* Full-bleed band; its content lines up with the page column. */
+.home > .strip {
+  margin-inline: calc(50% - 50vw);
+  padding-inline: max(var(--space-4), calc(50vw - 36rem));
+  background: color-mix(in srgb, var(--color-on-bg) 4%, transparent);
+}
+
+.strip {
+  display: flex;
+  align-items: stretch;
+  overflow: hidden;
+  border-top: 1px solid color-mix(in srgb, var(--color-on-bg) 16%, transparent);
+  border-bottom: 1px solid color-mix(in srgb, var(--color-on-bg) 16%, transparent);
+  color: var(--color-on-bg);
+}
+
+.stripLabel {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  justify-content: center;
+  gap: 2px;
+  position: relative;
+  padding: var(--space-3) var(--space-5) var(--space-3) 0;
+  border-right: 1px solid color-mix(in srgb, var(--color-on-bg) 16%, transparent);
+}
+
+.stripLabel h2 {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.stripDot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--color-on-bg-accent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-on-bg-accent) 25%, transparent);
+}
+
+.stripUpdated {
+  font-size: 0.6875rem;
+  color: var(--color-on-bg-muted);
+  white-space: nowrap;
+}
+
+.stripPause {
+  position: absolute;
+  top: 50%;
+  right: var(--space-2);
+  display: grid;
+  place-items: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  margin-top: -0.875rem;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--color-on-bg-muted);
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity var(--transition-fast);
+}
+
+.strip:hover .stripPause,
+.stripPause:focus-visible,
+.strip[data-paused] .stripPause {
+  opacity: 1;
+}
+
+.stripLabel:has(.stripPause) {
+  padding-right: calc(var(--space-5) + 1.5rem);
+}
+
+.stripViewport {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  mask-image: linear-gradient(90deg, transparent, #000 2.5rem, #000 calc(100% - 2.5rem), transparent);
+}
+
+.stripTrack {
+  display: flex;
+  width: max-content;
+  animation: c-marquee var(--strip-duration, 60s) linear infinite;
+}
+
+/* Hover, keyboard focus or the pause button stop the scroll. */
+.strip:hover .stripTrack,
+.strip:focus-within .stripTrack,
+.strip[data-paused] .stripTrack {
+  animation-play-state: paused;
+}
+
+@keyframes c-marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.stripTrack ul {
+  display: flex;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.stripTrack li {
+  display: flex;
+  align-items: center;
+}
+
+.stripTrack li::after {
+  content: '';
+  width: 4px;
+  height: 4px;
+  margin: 0 var(--space-5);
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--color-on-bg) 35%, transparent);
+}
+
+.stripTrack a {
+  display: inline-flex;
+  align-items: baseline;
+  gap: var(--space-2);
+  padding: var(--space-4) 0;
+  font-size: 0.875rem;
+  color: var(--color-on-bg);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.stripTrack a:hover .stripTitle {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.stripSource {
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-on-bg-accent);
+}
+
+.stripTitle {
+  font-weight: 500;
+}
+
+.stripTime {
+  font-size: 0.75rem;
+  color: var(--color-on-bg-muted);
+}
+
+/* ---------- Homepage: calendar | HIRE WORK | news ---------- */
+
+/*
+ * Side panels (calendar, news) in pine green (#185144), a step lighter than
+ * the page, with ivory text (~7.5:1) and mint accents. Redefining the surface
+ * tokens recolours everything inside.
+ */
+.calendar,
+.newsPanel {
+  --color-surface: #185144;
+  --color-surface-muted: #1f5d4f;
+  --color-surface-hover: #236454;
+  --color-border: #2c6b5b;
+  --color-border-strong: #3d7f6d;
+  --color-text: var(--color-on-bg);
+  --color-text-muted: var(--color-on-bg-muted);
+  /* Today's ring, event dots and "Today" in mint: readable on pine. */
+  --color-success: var(--color-on-bg-accent);
+}
+
+.calendar :focus-visible,
+.newsPanel :focus-visible {
+  outline-color: var(--color-on-bg-accent);
+}
+
+/* The selected day: a mint disc with dark type and a dark dot. */
+.calendar .calDay[aria-pressed='true'] {
+  background: var(--color-on-bg-accent);
+  color: var(--color-bg-top);
+}
+
+.calendar .calDay[aria-pressed='true']::after {
+  background: var(--color-bg-top);
+}
+
+.newsPanel {
+  --kicker: var(--color-text-muted);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  padding: var(--space-5);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  color: var(--color-text);
+  box-shadow: var(--dash-shadow);
+  scroll-margin-top: var(--space-5);
+}
+
+.panelTitle {
+  font-size: 1.25rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.panelEmpty {
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: var(--color-text-muted);
+}
+
+/* News cards were drawn for the dark page; on the panel they use dark type. */
+.newsPanel .newsFeature,
+.newsPanel .newsItem {
+  --kicker: var(--color-text-muted);
+  color: var(--color-text);
+}
+
+.newsPanel .newsSummary,
+.newsPanel .newsItemSummary {
+  color: var(--color-text-muted);
+}
+
+.newsPanel .newsItem {
+  border-bottom-color: var(--color-border);
+}
+
+.newsPanel .newsFeatureTitle {
+  font-size: clamp(1.25rem, 1.05rem + 0.8vw, 1.625rem);
+}
+
+/* Narrower screens: calendar, then HIRE WORK, then news, each full width. */
+.homeColumns {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas:
+    'calendar'
+    'work'
+    'news';
+  gap: var(--space-5);
+  align-items: start;
+}
+
+.homeColumns > .work {
+  grid-area: work;
+}
+
+.homeColumns > .calendar {
+  grid-area: calendar;
+}
+
+.homeColumns > .newsPanel {
+  grid-area: news;
+}
+
+/* Full-width calendar: month on the left, agenda beside it. */
+@media (min-width: 640px) and (max-width: 1759px) {
+  .homeColumns > .calendar {
+    display: grid;
+    grid-template-columns: minmax(16rem, 20rem) minmax(0, 1fr);
+    grid-template-areas:
+      'head agenda'
+      'grid agenda'
+      'all agenda';
+    grid-template-rows: auto auto 1fr;
+    gap: var(--space-4) var(--space-6);
+  }
+
+  .homeColumns .calHead {
+    grid-area: head;
+  }
+
+  .homeColumns .calGrid {
+    grid-area: grid;
+  }
+
+  .homeColumns .calendar .calAll {
+    grid-area: all;
+    align-self: end;
+  }
+
+  .homeColumns .agenda {
+    grid-area: agenda;
+    max-height: 22rem;
+    padding: 0 0 0 var(--space-6);
+    border-top: none;
+    border-left: 1px solid var(--color-border);
+  }
+}
+
+/*
+ * Wide screens: the grid reaches into both empty margins, so the calendar
+ * sits on the left, the news on the right, and HIRE WORK keeps the full
+ * content width. Both side panels stay in view while the page scrolls.
+ */
+@media (min-width: 1760px) {
+  .homeColumns {
+    --side-width: clamp(16.5rem, calc((100vw - 72rem) / 2 - 2.5rem), 20rem);
+    grid-template-columns: var(--side-width) minmax(0, 1fr) var(--side-width);
+    grid-template-areas: 'calendar work news';
+    margin-inline: calc(-1 * (var(--side-width) + var(--space-5)));
+  }
+
+  /*
+   * HIRE WORK reaches the bottom of the screen even with few jobs: the page,
+   * main area and homepage pass the remaining height down to it. Side panels
+   * keep their own height.
+   */
+  .page:has(.homeColumns) {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    padding-bottom: var(--space-5);
+  }
+
+  .page:has(.homeColumns) > * {
+    width: 100%;
+  }
+
+  .page:has(.homeColumns) > .main,
+  .home:has(.homeColumns) {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+  }
+
+  .homeColumns {
+    flex: 1;
+  }
+
+  .homeColumns > .work {
+    display: flex;
+    flex-direction: column;
+    align-self: stretch;
+  }
+
+  /* With spare height, "View all hire work" settles at the bottom. */
+  .homeColumns > .work > .sectionFoot {
+    margin-top: auto;
+    padding-top: var(--space-6);
+  }
+
+  .homeColumns > .calendar,
+  .homeColumns > .newsPanel {
+    position: sticky;
+    top: var(--space-4);
+    max-height: calc(100vh - 2 * var(--space-4));
+    padding: var(--space-4);
+    overflow-y: auto;
+    scrollbar-width: thin;
+  }
+
+  /* The agenda takes what's left of the screen height and scrolls on its own. */
+  .homeColumns .agenda {
+    max-height: none;
+    min-height: 8rem;
+    flex: 1;
+  }
+
+  /* One narrow column of stories. */
+  .homeColumns .newsLayout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-4);
+  }
+
+  .homeColumns .newsPanel .newsSummary {
+    display: none;
+  }
+
+  .homeColumns .newsPanel .newsFeatureTitle {
+    font-size: 1.0625rem;
+    line-height: 1.3;
+  }
+
+  .homeColumns .newsPanel .newsItem {
+    grid-template-columns: 4rem minmax(0, 1fr);
+    gap: var(--space-3);
+    padding: var(--space-3) 0;
+  }
+
+  .homeColumns .newsPanel .newsItemSummary {
+    display: none;
+  }
+}
+
+/* ---------- Events calendar ---------- */
+
+.calendar {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  padding: var(--space-5);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  color: var(--color-text);
+  box-shadow: var(--dash-shadow);
+  scroll-margin-top: var(--space-5);
+}
+
+.calHead {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.calTitle {
+  font-size: 1.25rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.calMonth {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.calMonth p {
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
+.calMonth button {
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--color-text);
+  cursor: pointer;
+}
+
+.calMonth button:hover:not(:disabled) {
+  background: var(--color-surface-hover);
+}
+
+.calMonth button:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+
+.calGrid {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+
+.calGrid th {
+  padding-bottom: 6px;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  color: var(--color-text-muted);
+}
+
+.calGrid td {
+  padding: 1px 0;
+  text-align: center;
+}
+
+.calDay {
+  position: relative;
+  width: 2.25rem;
+  max-width: 100%;
+  aspect-ratio: 1;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  font: inherit;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-text);
+  cursor: pointer;
+  transition: background-color var(--transition-fast);
+}
+
+.calDay:hover {
+  background: var(--color-surface-hover);
+}
+
+.calDay[data-past],
+.calDay[data-outside] {
+  color: var(--color-text-muted);
+}
+
+.calDay[data-outside] {
+  opacity: 0.45;
+}
+
+/* A dot under days that have events. */
+.calDay[data-events]::after {
+  content: '';
+  position: absolute;
+  bottom: 3px;
+  left: 50%;
+  width: 4px;
+  height: 4px;
+  margin-left: -2px;
+  border-radius: 50%;
+  background: var(--color-success);
+}
+
+.calDay[aria-current='date'] {
+  font-weight: 700;
+  color: var(--color-success);
+  box-shadow: inset 0 0 0 1.5px var(--color-success);
+}
+
+.calDay[aria-pressed='true'] {
+  background: var(--color-accent);
+  color: var(--color-on-bg);
+  box-shadow: none;
+}
+
+.calDay[aria-pressed='true']::after {
+  background: var(--color-on-bg-accent);
+}
+
+.agenda {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  max-height: 26rem;
+  padding-top: var(--space-4);
+  overflow-y: auto;
+  border-top: 1px solid var(--color-border);
+  scrollbar-width: thin;
+  overscroll-behavior: contain;
+}
+
+.agendaReset {
+  align-self: flex-start;
+  padding: 0;
+  border: none;
+  background: none;
+  font: inherit;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--color-text);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.agendaDay ul {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.agendaDate {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  margin-bottom: var(--space-2);
+  padding: 2px 0;
+  background: var(--color-surface);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+.agendaDate[data-today] {
+  color: var(--color-success);
+}
+
+.agendaItem {
+  display: grid;
+  grid-template-columns: 3.25rem minmax(0, 1fr);
+  gap: var(--space-2);
+  padding: 2px 0 2px var(--space-3);
+  border-left: 2px solid var(--color-on-bg-accent);
+}
+
+.agendaTime {
+  padding-top: 1px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-text-muted);
+}
+
+.agendaTitle {
+  display: block;
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--color-text);
+  text-decoration: none;
+}
+
+.agendaTitle:hover {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.agendaMeta {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 2px;
+  font-size: 0.75rem;
+  color: var(--color-text-muted);
+}
+
+.agendaMeta svg {
+  flex: none;
+}
+
+
+/* ---------- Selected day: event picture cards ---------- */
+
+.dayPreview {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.previewCards {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.previewCards[data-count='2'] {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.previewCard {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 14px;
+  color: var(--color-text);
+  text-decoration: none;
+  box-shadow: 0 1px 2px rgba(11, 47, 39, 0.08);
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.previewCard:hover {
+  box-shadow: 0 8px 20px rgba(11, 47, 39, 0.16);
+  transform: translateY(-2px);
+}
+
+/* Image, or a quiet brand gradient when the event has none. */
+.previewImage {
+  display: block;
+  overflow: hidden;
+  background: linear-gradient(160deg, color-mix(in srgb, var(--color-on-bg-accent) 30%, var(--color-bg-top)), #082219);
+}
+
+.previewImage img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* One event: a large card with the title over the picture. */
+.previewCard[data-size='large'] {
+  aspect-ratio: 4 / 3;
+}
+
+.previewCard[data-size='large'] .previewImage {
+  position: absolute;
+  inset: 0;
+}
+
+.previewCard[data-size='large'] .previewImage::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 35%, rgba(8, 34, 25, 0.85));
+}
+
+.previewCard[data-size='large'] .previewText {
+  position: absolute;
+  inset: auto 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: var(--space-3) var(--space-4);
+}
+
+.previewCard[data-size='large'] .previewTitle {
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.25;
+  color: #fff;
+}
+
+.previewMeta {
+  font-size: 0.75rem;
+  color: rgba(255, 255, 255, 0.82);
+}
+
+/* Two events: half-width cards, thumbnail above the name. */
+.previewCard[data-size='small'] {
+  padding: 6px;
+  background: var(--color-surface-muted);
+}
+
+.previewCard[data-size='small'] .previewImage {
+  aspect-ratio: 1;
+  border-radius: 10px;
+}
+
+.previewCard[data-size='small'] .previewText {
+  padding: var(--space-2) 4px 2px;
+}
+
+.previewCard[data-size='small'] .previewTitle {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.previewMore {
+  align-self: flex-start;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--color-text);
+  text-underline-offset: 3px;
+}
+
+.calAll {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--color-border);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-text);
+  text-decoration: none;
+}
+
+.calAll:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.calendar .state {
+  min-height: 5rem;
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 900px) {
+  .newsLayout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-6);
+  }
+}
+
+@media (max-width: 480px) {
+  /* Two events stack: thumbnail beside the name. */
+  .previewCards[data-count='2'] {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .previewCard[data-size='small'] {
+    flex-direction: row;
+    align-items: center;
+    gap: var(--space-3);
+  }
+
+  .previewCard[data-size='small'] .previewImage {
+    flex: none;
+    width: 4rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .home {
+    gap: var(--space-6);
+  }
+
+  .agenda {
+    max-height: 20rem;
+  }
+
+  .strip {
+    flex-direction: column;
+  }
+
+  .stripLabel {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    padding: var(--space-3) calc(1.75rem + var(--space-3)) 0 0;
+    border-right: none;
+  }
+
+  .stripLabel:has(.stripPause) {
+    padding-right: calc(1.75rem + var(--space-3));
+  }
+
+  .stripPause {
+    right: 0;
+    margin-top: -0.5rem;
+    opacity: 1;
+  }
+
+  .stripTrack a {
+    padding: var(--space-3) 0;
+  }
+
+  .filters {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .filtersIcon {
+    display: none;
+  }
+
+  .filters .filter:nth-of-type(3) {
+    grid-column: 1 / -1;
+  }
+
+  .newsItem {
+    grid-template-columns: 5rem minmax(0, 1fr);
+  }
+
+  .myJobs li {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .myJobs li .textLink {
+    grid-column: 1 / -1;
+    justify-self: start;
+  }
+
+  .formPair {
+    grid-template-columns: 1fr;
+  }
+
+  .formActions > * {
+    flex: 1 1 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  /* No scrolling: headlines become a row you can swipe through. */
+  .stripTrack {
+    animation: none;
+  }
+
+  .stripViewport {
+    overflow-x: auto;
+    mask-image: none;
+  }
+
+  .stripCopy,
+  .stripPause {
+    display: none;
+  }
+
+  .home,
+  .pageStack,
+  .spin {
+    animation: none;
+  }
+
+  .job,
+  .event,
+  .previewCard,
+  .calDay,
+  .cover img,
+  .jobMore svg,
+  .readMore svg {
+    transition: none;
+  }
+
+  .job:hover,
+  .event:hover,
+  .previewCard:hover,
+  .newsFeature:hover .cover img,
+  .newsItem:hover .cover img,
+  .event:hover .cover img {
+    transform: none;
+  }
+}
+
+/* Shown while an owner previews another agency role ("Log in as"). */
+.previewBanner {
+  max-width: 72rem;
+  margin: var(--space-4) auto 0;
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid color-mix(in srgb, var(--color-on-bg-accent) 45%, transparent);
+  border-radius: var(--radius-md, 12px);
+  background: color-mix(in srgb, var(--color-on-bg-accent) 12%, transparent);
+  font-size: var(--text-sm);
+  line-height: 1.5;
+  color: var(--color-on-bg);
+}
+
+.previewBanner button {
+  padding: 0;
+  border: none;
+  background: none;
+  font: inherit;
+  font-weight: 700;
+  color: var(--color-on-bg);
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+/* ---------- Job form: standard or urgent pricing ---------- */
+
+.pricingChoice {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: var(--space-3);
+  margin-bottom: var(--space-4);
+}
+
+.pricingCard {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding: var(--space-4) var(--space-4) var(--space-4) calc(var(--space-4) + 1.5rem);
+  border: 1px solid var(--color-border);
+  border-radius: 16px;
+  cursor: pointer;
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.pricingCard input {
+  position: absolute;
+  top: calc(var(--space-4) + 2px);
+  left: var(--space-4);
+  accent-color: var(--color-accent);
+}
+
+.pricingCard[data-selected] {
+  border-color: var(--color-accent);
+  box-shadow: inset 0 0 0 1px var(--color-accent);
+}
+
+.pricingCard[data-disabled] {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.pricingTitle {
+  font-weight: 700;
+}
+
+.pricingText {
+  font-size: var(--text-sm);
+  line-height: 1.5;
+  color: var(--color-text-muted);
+}
+
+.urgentNote {
+  margin-bottom: var(--space-4);
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-md);
+  background: var(--color-warning-soft);
+  font-size: var(--text-sm);
+  line-height: 1.5;
+  color: var(--color-warning);
+}
+
+.plainFieldset {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: none;
+}
+
+.urgentPill {
+  padding: 2px var(--space-3);
+  border-radius: var(--radius-full);
+  background: var(--color-warning-soft);
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--color-warning);
+}
+
+.proseHeading {
+  margin-top: var(--space-5);
+  font-size: var(--text-md);
+  font-weight: 700;
+}

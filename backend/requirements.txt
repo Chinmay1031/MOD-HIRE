@@ -1,0 +1,5 @@
+Django>=5.2,<6
+djangorestframework>=3.16,<4
+Pillow>=11
+# PostgreSQL driver (the default database).
+psycopg[binary]>=3.2

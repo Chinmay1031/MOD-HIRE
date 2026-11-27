@@ -1,0 +1,75 @@
+/*
+ * Design tokens for HIRE.MOD.
+ * Every colour, radius and spacing value in the app should come from here,
+ * so the look can be changed in one place.
+ */
+:root {
+  /* Colour */
+  /* Forest theme, built around #0b2f27 */
+  --color-bg-top: #0b2f27;
+  --color-bg-bottom: #0b2f27;
+  /* Text sitting directly on the forest background (outside cards) */
+  --color-on-bg: #f2ebdd; /* ivory */
+  --color-on-bg-muted: #a7c1b6;
+  --color-on-bg-accent: #7fc8a6;
+  --color-surface: #fcfdfc;
+  --color-surface-muted: #f3f7f5;
+  --color-surface-hover: #eaf2ee;
+  --color-border: #dae6e0;
+  --color-border-strong: #bccfc6;
+
+  --color-text: #0b2f27;
+  --color-text-muted: #5b7269;
+
+  --color-accent: #0b2f27;
+  --color-accent-hover: #1d4a3e;
+  --color-accent-soft: #dce8e2;
+
+  --color-focus: #0b2f27;
+
+  /* Form feedback (on light surfaces) */
+  --color-danger: #a8321f;
+  --color-danger-soft: #fbe9e5;
+  --color-success: #1f6b4a;
+  --color-success-soft: #e3f1e9;
+  --color-warning: #8a5a00;
+  --color-warning-soft: #fbf0d9;
+
+  /* Typography */
+  --font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial,
+    sans-serif;
+
+  --text-2xs: 0.625rem; /* 10px */
+  --text-xs: 0.8125rem; /* 13px */
+  --text-sm: 0.9375rem; /* 15px */
+  --text-base: 1rem; /* 16px */
+  --text-md: 1.0625rem; /* 17px */
+  --text-lg: 1.375rem; /* 22px */
+  --text-xl: 1.875rem; /* 30px */
+  --text-logo: 2.375rem; /* 38px */
+  --text-display: clamp(3rem, 10vw, 6rem); /* start page brand */
+  --text-hero: clamp(2.4rem, 6.4vw, 5.75rem); /* register page heading */
+
+  /* Spacing */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4rem;
+
+  /* Shape */
+  --radius-md: 14px;
+  --radius-lg: 22px;
+  --radius-full: 999px;
+
+  /* Start page carousels */
+  --carousel-card-height: clamp(170px, 32vh, 380px);
+  --carousel-gap: var(--space-4);
+
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.12), 0 12px 32px rgba(0, 0, 0, 0.25);
+
+  --transition-fast: 150ms ease;
+}
